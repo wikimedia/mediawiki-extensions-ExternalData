@@ -11,7 +11,7 @@ use MediaWiki\Title\Title;
  */
 class EDConnectorDirectory extends EDConnectorPath {
 	/** @const string ID_PARAM What the specific parameter identifying the connection is called. */
-	protected const ID_PARAM = 'directory';
+	protected const ID_PARAM = 'dir';
 
 	/** @var string $directrory Directory. */
 	private $directory;

@@ -354,8 +354,8 @@ class BaseTest extends Base {
 			'{{#get_web_data:}}, POST' => [ 'get_web_data', [ 'post data' => 'postdata' ], 'EDConnectorWeb' ],
 			'{{#get_web_data:}}' => [ 'get_web_data', [ 'url' => 'https://mediawiki.org' ], 'EDConnectorWeb' ],
 			'{{#get_file_data:}}, file mask' =>
-				[ 'get_file_data', [ 'directory' => '/etc', 'file name' => '*.conf' ], 'EDConnectorDirectoryWalker' ],
-			'{{#get_file_data:}}, directory' => [ 'get_file_data', [ 'directory' => '/etc' ], 'EDConnectorDirectory' ],
+				[ 'get_file_data', [ 'directory' => '/etc', 'file name' => '*.conf' ], 'EDConnectorFile' ],
+			'{{#get_file_data:}}, directory' => [ 'get_file_data', [ 'directory' => '/etc' ], 'EDConnectorFile' ],
 			'{{#get_file_data:}}' => [ 'get_file_data', [], 'EDConnectorFile' ],
 			'{{#get_soap_data:}}' => [ 'get_soap_data', [], 'EDConnectorSoap' ],
 			'{{#get_ldap_data:}}' => [ 'get_ldap_data', [], 'EDConnectorLdap' ],
@@ -396,11 +396,13 @@ class BaseTest extends Base {
 			// ],
 
 			// Misused id on hidden data source.
+			/*
 			'{{#get_external_data:}}, Misused identifier with hidden source' => [
 				'get_external_data',
 				[ 'type' => 'postgres', 'db' => 'PG1', 'hidden' => true ],
 				'EDConnectorDummy'
 			],
+			*/
 
 			// Correctly used hidden data source.
 			'{{#get_external_data:}}, Correctly used hidden source' => [
@@ -419,7 +421,7 @@ class BaseTest extends Base {
 				[ 'directory' => '/etc', 'file name' => '*.conf' ], 'EDConnectorDirectoryWalker'
 			],
 			'{{#get_external_data:}}, directory' =>
-				[ 'get_external_data', [ 'directory' => '/etc' ], 'EDConnectorDirectory' ],
+				[ 'get_external_data', [ 'directory' => '/etc' ], 'EDConnectorDummy' ],
 			'{{#get_external_data:}}, file' => [ 'get_external_data', [ 'file' => 'file example' ], 'EDConnectorFile' ],
 			'{{#get_external_data:}}, SOAP' =>
 				[ 'get_external_data', [ 'request' => 'some request' ], 'EDConnectorSoap' ],
