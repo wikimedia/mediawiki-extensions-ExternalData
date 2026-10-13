@@ -261,7 +261,7 @@ abstract class EDConnectorHttp extends EDConnectorBase {
 			$errors = $status->getErrorsByType( 'error' );
 			if ( !$suppress && $req->getContent() ) {
 				// Add additional information about the error that the server may have provided.
-				$errors[] = '<pre>' . $req->getContent() . '</pre>';
+				$errors[] = '<pre>' . htmlspecialchars( $req->getContent() ) . '</pre>';
 			}
 			$logger = LoggerFactory::getInstance( 'http' );
 			$logger->warning( Status::wrap( $status )->getWikiText( false, false, 'en' ),

@@ -573,6 +573,9 @@ class EDParserFunctions {
 			$args['format'] = $args['display format'];
 		}
 
+		// Suppress HTML.
+		$args['no html'] = true;
+
 		// @phan-suppress-next-line PhanUndeclaredClassMethod Cargo is not necessarily installed.
 		return CargoDisplayFormat::formatArray( $parser, $values, $mappings, $args );
 	}
