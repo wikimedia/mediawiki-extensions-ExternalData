@@ -1,5 +1,5 @@
-ARG ALPINE=latest
-FROM alpine:$ALPINE
+ARG BASE=alpine:latest
+FROM ${BASE:-alpine:latest}
 LABEL maintainer="Alexander Mashin alex_mashin@list.ru"
 LABEL description="Universal image for dockerising applications as HTTP CGI servers. To be used with MediaWiki extensions External Data and Mathjax"
 LABEL version="0.2"
@@ -30,7 +30,9 @@ ARG NODE_GLOBAL=
 RUN set -eux && \
 	NODE_BUILD='npm g++ make' && \
 	if [ -n "$NODE" ] || [ -n "$NODE_GLOBAL" ]; then \
-		apk add --no-cache nodejs $NODE_BUILD && \
+		if which node; then \
+			apk add --no-cache nodejs $NODE_BUILD; \
+		fi && \
 		cd /usr/local/bin && \
 		npm init --yes; \
 	fi && \

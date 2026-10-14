@@ -539,7 +539,7 @@ services:
     build:
       context: ./cgi
       args:
-        ALPINE: edge
+        BASE: alpine:edge
         APK: >-
           gmp-dev mpfr-dev pari-dev libxext-dev libpng-dev jpeg-dev readline-dev
           libx11-dev libxt-dev libxft-dev libao-dev fltk-dev mesa-dev gsl-dev ruby
@@ -634,7 +634,7 @@ services:
     build:
       context: ./cgi
       args:
-        ALPINE: edge
+        BASE: alpine:edge
         APK: patch asymptote@community asymptote-doc@community imagemagick@community
         STARTUP: |
           patch -d /etc/ImageMagick-7 <<'PATCH'
@@ -894,11 +894,12 @@ services:
     build:
       context: ./cgi
       args:
+        BASE: node:18.20-alpine3.19
         APK: chromium
         NODE: "puppeteer @mermaid-js/mermaid-cli"
         COMMAND: >-
           /usr/local/bin/node_modules/.bin/mmdc -p /usr/local/bin/.puppeteerrc.json -q -I "$${id}_svg"
-          -s "$$scale" -w "$$width" -H "$$height"
+          --width "$$width" --height "$$height" --scale "$$scale"
           -t "$$theme" -b "$$background" -i - -e svg -o -
         CONTENT_TYPE: text/svg
         VERSION_COMMAND: /usr/local/bin/node_modules/.bin/mmdc -V

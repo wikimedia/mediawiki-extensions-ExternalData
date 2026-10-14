@@ -255,17 +255,19 @@ abstract class EDConnectorHttp extends EDConnectorBase {
 			return [ null, null, [ 'Exception: ' . $e->getMessage() ] ];
 		}
 
+		$content = $req->getContent();
 		if ( $status->isOK() ) {
-			return [ $req->getContent(), $req->getResponseHeaders(), null ];
+			return [ $content, $req->getResponseHeaders(), null ];
 		} else {
 			$errors = $status->getErrorsByType( 'error' );
-			if ( !$suppress && $req->getContent() ) {
+			if ( !$suppress && $content ) {
 				// Add additional information about the error that the server may have provided.
-				$errors[] = '<pre>' . htmlspecialchars( $req->getContent() ) . '</pre>';
+				$errors[] = '<pre>' . htmlspecialchars( $content ) . '</pre>';
 			}
 			$logger = LoggerFactory::getInstance( 'http' );
 			$logger->warning( Status::wrap( $status )->getWikiText( false, false, 'en' ),
-				[ 'error' => $errors, 'caller' => $caller, 'content' => $req->getContent() ] );
+				[ 'error' => $errors, 'caller' => $caller, 'content' => $content ]
+			);
 			return [ null, null, $errors ];
 		}
 	}
