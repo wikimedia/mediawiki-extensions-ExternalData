@@ -23,7 +23,7 @@ class PharTest extends ArchiveTestBase {
 	 *
 	 * @return array Test cases.
 	 */
-	public function provideInvoke(): array {
+	public static function provideInvoke(): array {
 		return parent::provideInvoke();
 	}
 
@@ -47,7 +47,7 @@ class PharTest extends ArchiveTestBase {
 	 *
 	 * @return array Test cases.
 	 */
-	public function provideInvokeExceptions(): array {
+	public static function provideInvokeExceptions(): array {
 		return parent::provideInvokeExceptions();
 	}
 
