@@ -137,7 +137,25 @@ abstract class ArchiveTestBase extends TestBase {
 					'external-data-archive-could-not-extract',
 					[ $extension, 'absent.csv' ]
 				],
+				$extension . ' wanted file is outside of the archive' => [
+					$archive,
+					[ 'archive path' => '../1.csv' ],
+					'path' => $path,
+					'external-data-archive-illegal-path',
+					[ '../1.csv' ]
+				]
 			];
+			if ( DIRECTORY_SEPARATOR === '/' ) {
+				// '\' is a literal filename character on POSIX, so this escapes the unpack directory;
+				// on Windows it is a separator and the same path stays inside, so the case is POSIX-only.
+				$cases[ $extension . ' wanted file escapes via a backslash-bearing path' ] = [
+					$archive,
+					[ 'archive path' => 'a\\b/../../1.csv' ],
+					'path' => $path,
+					'external-data-archive-illegal-path',
+					[ 'a\\b/../../1.csv' ]
+				];
+			}
 		}
 		return $cases;
 	}

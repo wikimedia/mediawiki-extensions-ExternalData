@@ -57,8 +57,8 @@ abstract class TestBase extends Base {
 	protected function testInvokeExceptions( string $text, array $args, string $path, string $code, array $params ) {
 		$class = static::$class;
 		self::restoreGlobals();
-		$parser = new $class( $args );
 		try {
+			$parser = new $class( $args );
 			$_ = $parser( $text, $path );
 			$this->fail( 'Expected EDParserException was not thrown' );
 		} catch ( EDParserException $e ) {

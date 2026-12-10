@@ -42,6 +42,9 @@ abstract class EDParserArchive extends EDParserBase {
 
 		if ( isset( $params['archive path'] ) ) {
 			$this->mask = $params['archive path'];
+			if ( substr( $this->mask, 0, 1 ) === DIRECTORY_SEPARATOR || !self::pathIsContained( $this->mask ) ) {
+				throw new EDParserException( 'external-data-archive-illegal-path', $this->mask );
+			}
 		}
 		if ( isset( $params['archive depth'] ) ) {
 			$this->depth = $params['archive depth'];
@@ -155,9 +158,37 @@ abstract class EDParserArchive extends EDParserBase {
 	 * @param string $path Path to match.
 	 * @return bool
 	 */
-	protected function matches( string $path ) {
+	protected function matches( string $path ): bool {
 		return substr( $path, -1 ) !== DIRECTORY_SEPARATOR // not a directory.
 			&& substr_count( $path, DIRECTORY_SEPARATOR ) <= $this->depth // not too deep.
 			&& fnmatch( $this->mask, $path ); // path matches the mask.
+	}
+
+	/**
+	 * Checks whether a relative path is inside its base directory; and not the top level.
+	 * Does not query the real filesystem and doesn't resolve symlinks.
+	 * Inspired by https://www.php.net/manual/ru/function.realpath.php#84012.
+	 * @param string $path
+	 * @return bool
+	 */
+	private static function pathIsContained( string $path ): bool {
+		$separators = DIRECTORY_SEPARATOR === '\\' ? [ '/', '\\' ] : [ '/' ];
+		$path = str_replace( $separators, DIRECTORY_SEPARATOR, $path );
+		$components = array_filter( explode( DIRECTORY_SEPARATOR, $path ), 'strlen' );
+		$depth = 0;
+		foreach ( $components as $dir ) {
+			if ( $dir === '.' ) {
+				continue;
+			}
+			if ( $dir === '..' ) {
+				$depth--;
+			} else {
+				$depth++;
+			}
+			if ( $depth < 0 ) {
+				return false;
+			}
+		}
+		return $depth > 0; // we don't want archive path=.
 	}
 }
