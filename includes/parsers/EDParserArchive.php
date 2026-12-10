@@ -84,47 +84,54 @@ abstract class EDParserArchive extends EDParserBase {
 		}
 
 		// Write a temporary file.
-		$temp_file_name = tempnam( $this->tmp, 'arch' ) . '.' . $this->type;
-		$handle = fopen( $temp_file_name, 'wb' );
-		fwrite( $handle, $text );
-		fclose( $handle );
-
-		// Create archive object.
-		try {
-			$this->open( $temp_file_name );
-		} catch ( EDParserException $e ) {
-			unlink( $temp_file_name );
-			// Rethrow with archive file name filled.
-			throw new EDParserException( $e->code(), $e->params()[0], $path ?? '(unknown)', $e->params()[2] );
-		}
-
+		// tempnam() creates an empty placeholder file. Remove it and the archive copy
+		// on every exit path, so that neither stays in the temporary folder.
+		$placeholder = tempnam( $this->tmp, 'arch' );
+		$temp_file_name = $placeholder . '.' . $this->type;
 		$all_values = [];
+		try {
+			$handle = fopen( $temp_file_name, 'wb' );
+			fwrite( $handle, $text );
+			fclose( $handle );
 
-		// Get a file list, of one element, if the mask is not a mask.
-		$files = $this->multiple ? $this->files( $this->mask ) : [ $this->mask ];
-		sort( $files );
-
-		// Read files one by one.
-		foreach ( $files as $file ) {
-			// Read a file.
-			$contents = $this->read( $file );
-			// Parse it.
-			$values = $this->parse( $contents, $file );
-			if ( $values === null ) {
-				unlink( $temp_file_name );
-				$error = $this->parseErrors[0];
-				throw new EDParserException( $error['code'], $error['params'] );
+			// Create archive object.
+			try {
+				$this->open( $temp_file_name );
+			} catch ( EDParserException $e ) {
+				// Rethrow with archive file name filled.
+				throw new EDParserException( $e->code(), $e->params()[0], $path ?? '(unknown)', $e->params()[2] );
 			}
-			// Get its columns' maximum height.
-			$height = max( array_map( 'count', $values ) );
-			// Fill the '__file' column with file name up to the maximum height.
-			$values['__archived_file'] = array_fill( 0, $height, $file );
-			// Put the values extracted from the file atop all values from the archive.
-			self::pile( $all_values, $values );
-		}
 
-		// Remove the temporary archive file.
-		unlink( $temp_file_name );
+			// Get a file list, of one element, if the mask is not a mask.
+			$files = $this->multiple ? $this->files( $this->mask ) : [ $this->mask ];
+			sort( $files );
+
+			// Read files one by one.
+			foreach ( $files as $file ) {
+				// Read a file.
+				$contents = $this->read( $file );
+				// Parse it.
+				$values = $this->parse( $contents, $file );
+				if ( $values === null ) {
+					$error = $this->parseErrors[0];
+					throw new EDParserException( $error['code'], $error['params'] );
+				}
+				// Get its columns' maximum height.
+				$height = max( array_map( 'count', $values ) );
+				// Fill the '__file' column with file name up to the maximum height.
+				$values['__archived_file'] = array_fill( 0, $height, $file );
+				// Put the values extracted from the file atop all values from the archive.
+				self::pile( $all_values, $values );
+			}
+		} finally {
+			// Remove the temporary archive file and the tempnam() placeholder.
+			if ( is_file( $temp_file_name ) ) {
+				unlink( $temp_file_name );
+			}
+			if ( $placeholder !== false && is_file( $placeholder ) ) {
+				unlink( $placeholder );
+			}
+		}
 
 		return $all_values;
 	}
