@@ -43,7 +43,7 @@
 	"externaldata-url-hooks-aborted": "Спојницата „$1“ е запрена, давајќи ги грешките: $2",
 	"externaldata-url-not-fetched": "Грешка при добивањето на податоците од URL-то $1: $2.",
 	"externaldata-url-unknown-error": "Непозната грешка при добивањето на податоците од URL-то $1.",
-	"externaldata-url-not-allowed": "URL-то $1 не е дозволено на ова вики.",
+	"externaldata-url-not-allowed": "URL-то $1 не е дозволено на ова вики; мора да го додадете него или неговиот домен во <code>$wgExternalDataAllowedSources</code>.",
 	"externaldata-caught-exception-soap": "Го добив исклучокот $1 при создавањето на SOAP-клиентот.",
 	"externaldata-parsing-html-failed": "Не можев да го расчленам HTML:\n $1",
 	"externaldata-caught-exception-parsing-html": "Добив исклучок при расчленувањето на HTML. Пораката гласи &quot;$1&quot;.",
