@@ -218,7 +218,7 @@ trait EDParsesParams {
 		$args = [];
 		foreach ( $params as $key => $param ) {
 			if ( is_int( $key ) ) {
-				$param_parts = preg_split( '/\s*=\s*/', $param, 2 );
+				$param_parts = preg_split( '/[\0\s]*=[\0\s]*/', trim( $param ), 2 );
 				if ( count( $param_parts ) < 2 ) {
 					$args[$param_parts[0]] = null;
 					// Also, keep the numbered parameter.
