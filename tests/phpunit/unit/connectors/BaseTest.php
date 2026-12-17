@@ -396,13 +396,11 @@ class BaseTest extends Base {
 			// ],
 
 			// Misused id on hidden data source.
-			/*
 			'{{#get_external_data:}}, Misused identifier with hidden source' => [
 				'get_external_data',
 				[ 'type' => 'postgres', 'db' => 'PG1', 'hidden' => true ],
 				'EDConnectorDummy'
 			],
-			*/
 
 			// Correctly used hidden data source.
 			'{{#get_external_data:}}, Correctly used hidden source' => [
