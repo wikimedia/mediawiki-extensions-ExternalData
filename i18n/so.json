@@ -63,6 +63,7 @@
 	"externaldata-exe-error": "Cilad: Barnaamijka $1 wuxuu soo celiyay exit code $2. Farriinta: $3.",
 	"external-data-archive-could-not-read": "Cilad: lama furi karo kaydka $1 <code>$2</code> ($3)",
 	"external-data-archive-could-not-extract": "Cilad: lama soo saari karo faylka <code>$2</code> ee kaydka $1 ($3)",
+	"external-data-archive-illegal-path": "Khalad: waddada <code>$1</code> sharci uma aha kaydinta",
 	"externaldata-no-local-variable": "Cilad: lama dejin variable maxalli ah \"$1\".",
 	"externaldata-no-template": "Cilad: lama sheegin tusmada.",
 	"externaldata-no-loop-body": "Cilad: lama dejin jirka wareega sida cabbirka koowaad ama labaad."

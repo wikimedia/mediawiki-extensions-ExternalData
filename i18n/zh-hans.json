@@ -74,6 +74,7 @@
 	"externaldata-exe-error": "错误：程序$1返回退出代码$2。消息：$3。",
 	"external-data-archive-could-not-read": "错误：无法打开$1档案<code>$2</code>（$3）",
 	"external-data-archive-could-not-extract": "错误：无法从$1档案提取文件<code>$2</code>（$3）",
+	"external-data-archive-illegal-path": "错误：路径<code>$1</code>是非法的档案路径",
 	"externaldata-no-local-variable": "错误：未设置本地变量“$1”。",
 	"externaldata-no-template": "错误：未指定模板。",
 	"externaldata-no-loop-body": "错误：第一个或第二个参数没有设置为循环体。"

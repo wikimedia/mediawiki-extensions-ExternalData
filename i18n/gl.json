@@ -64,6 +64,7 @@
 	"externaldata-exe-error": "Erro: O programa «$1» devolveu o código de saída $2. Mensaxe: $3.",
 	"external-data-archive-could-not-read": "Erro: Non se puido abrir o ficheiro $1 <code>$2</code> ($3)",
 	"external-data-archive-could-not-extract": "Erro: Non se puido extraer o ficheiro <code>$2</code> do ficheiro $1 ($3)",
+	"external-data-archive-illegal-path": "Erro: A ruta <code>$1</code> non é válida para o arquivo",
 	"externaldata-no-local-variable": "Erro: Non se estableceu a variable local «$1».",
 	"externaldata-no-template": "Erro: Non se especificou ningún modelo.",
 	"externaldata-no-loop-body": "Erro: Non se definiu ningún corpo de bucle como primeiro ou segundo parámetro."
